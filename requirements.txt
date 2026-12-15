@@ -1,0 +1,4 @@
+pandas
+numpy
+matplotlib
+# optional, to rebuild the slides: Node.js + pptxgenjs (npm install pptxgenjs) and LibreOffice for the PDF

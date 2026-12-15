@@ -1,0 +1,199 @@
+{
+  "headline": {
+    "customers": 15,
+    "churned": 7,
+    "churn_rate": 0.4666666666666667,
+    "churn_ci": [
+      0.24809225259746442,
+      0.6988336984894921
+    ],
+    "retained": 8,
+    "mrr": 1269.85,
+    "mrr_lost": 409.93,
+    "revenue_lost_share": 0.3228176556286176,
+    "arr": 15238.2,
+    "arr_lost": 4919.16,
+    "revenue_lost_share_bootstrap": {
+      "p5": 0.15230652051528296,
+      "median": 0.3262191013228357,
+      "p95": 0.5544387780363419
+    }
+  },
+  "insights": {
+    "contract": {
+      "month_to_month": {
+        "n": 7,
+        "churned": 7,
+        "rate": 1.0,
+        "ci_low": 0.6456611570247934,
+        "ci_high": 1.0
+      },
+      "committed": {
+        "n": 8,
+        "churned": 0,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.3244156195108769
+      },
+      "by_type": {
+        "Month-to-Month": {
+          "n": 7,
+          "churned": 7,
+          "rate": 1.0,
+          "ci_low": 0.6456611570247934,
+          "ci_high": 1.0
+        },
+        "One Year": {
+          "n": 4,
+          "churned": 0,
+          "rate": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.48990002040399916
+        },
+        "Two Year": {
+          "n": 4,
+          "churned": 0,
+          "rate": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.48990002040399916
+        }
+      }
+    },
+    "tickets": {
+      "three_plus": {
+        "n": 7,
+        "churned": 7,
+        "rate": 1.0,
+        "ci_low": 0.6456611570247934,
+        "ci_high": 1.0
+      },
+      "two_or_fewer": {
+        "n": 8,
+        "churned": 0,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.3244156195108769
+      },
+      "avg_churned": 4.3,
+      "avg_retained": 1.0,
+      "min_churned": 3,
+      "max_retained": 2
+    },
+    "tenure": {
+      "avg_churned": 7.0,
+      "avg_retained": 29.1,
+      "max_churned": 14,
+      "min_retained": 15,
+      "first_14_months": {
+        "n": 7,
+        "churned": 7,
+        "rate": 1.0,
+        "ci_low": 0.6456611570247934,
+        "ci_high": 1.0
+      },
+      "after_14_months": {
+        "n": 8,
+        "churned": 0,
+        "rate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.3244156195108769
+      }
+    },
+    "revenue_base": {
+      "long_term_customers": 5,
+      "long_term_mrr": 679.95,
+      "long_term_share": 0.5354569437335119,
+      "long_term_churned": 0,
+      "enterprise_price": 149.99,
+      "basic_price": 49.99,
+      "basic_per_enterprise": 3.0,
+      "one_enterprise_share_of_mrr": 0.11811631295034848
+    },
+    "customers_vs_revenue": {
+      "customer_churn": 0.4666666666666667,
+      "revenue_churn": 0.3228176556286176,
+      "avg_price_churned": 58.56,
+      "avg_price_retained": 107.49
+    }
+  },
+  "segments": [
+    {
+      "segment": "Committed Long-Term",
+      "customers": 5,
+      "churned": 0,
+      "mrr": 679.95,
+      "mrr_share": 0.5355,
+      "churn_rate": 0.0
+    },
+    {
+      "segment": "Committed Mid-Term",
+      "customers": 3,
+      "churned": 0,
+      "mrr": 179.97,
+      "mrr_share": 0.1417,
+      "churn_rate": 0.0
+    },
+    {
+      "segment": "Established Month-to-Month",
+      "customers": 3,
+      "churned": 3,
+      "mrr": 209.97,
+      "mrr_share": 0.1654,
+      "churn_rate": 1.0
+    },
+    {
+      "segment": "New & High-Friction",
+      "customers": 4,
+      "churned": 4,
+      "mrr": 199.96,
+      "mrr_share": 0.1575,
+      "churn_rate": 1.0
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario": "low",
+      "revenue_lost_share": 0.15230652051528296,
+      "save_rate": 0.1,
+      "discount_given": 0.2,
+      "protected_pct_of_annual_revenue": 1.2184521641222639,
+      "protected_inr_per_year": 185.6701776732788,
+      "customers_kept_of_7": 0.7000000000000001
+    },
+    {
+      "scenario": "base",
+      "revenue_lost_share": 0.3228176556286176,
+      "save_rate": 0.25,
+      "discount_given": 0.1,
+      "protected_pct_of_annual_revenue": 7.263397251643895,
+      "protected_inr_per_year": 1106.8110000000001,
+      "customers_kept_of_7": 1.75
+    },
+    {
+      "scenario": "high",
+      "revenue_lost_share": 0.5544387780363419,
+      "save_rate": 0.5,
+      "discount_given": 0.0,
+      "protected_pct_of_annual_revenue": 27.721938901817094,
+      "protected_inr_per_year": 4224.324493736693,
+      "customers_kept_of_7": 3.5
+    }
+  ],
+  "assumptions": {
+    "save_rate": {
+      "low": 0.1,
+      "base": 0.25,
+      "high": 0.5
+    },
+    "discount": {
+      "low": 0.2,
+      "base": 0.1,
+      "high": 0.0
+    },
+    "revenue_lost_share": {
+      "low": 0.15230652051528296,
+      "base": 0.3228176556286176,
+      "high": 0.5544387780363419
+    }
+  }
+}

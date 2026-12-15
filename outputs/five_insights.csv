@@ -1,0 +1,6 @@
+#,insight,evidence,decision_it_changes
+1,All churn sits in Month-to-Month plans,7 of 7 Month-to-Month churned vs 0 of 8 on One/Two Year,Contact Month-to-Month customers first; do not discount committed customers
+2,Support tickets warn before cancellation,Every churner raised 3+ tickets (avg 4.3); no retained customer raised more than 2,Trigger outreach when a customer reaches 3 tickets
+3,Customers leave in the first 14 months,Churned customers averaged 7.0 months; longest was 14; shortest retained customer was 15,Focus onboarding and the first renewal decision on months 1-14
+4,Five long-term customers carry over half the revenue,"5 customers = 53.5% of MRR, none churned; one Enterprise plan equals 3 Basic plans",Protect this group; keep retention discounts away from it
+5,Customer churn overstates revenue churn,46.7% of customers but 32.3% of revenue left; churned plans averaged 58.56 vs 107.49 a month,"Size the retention budget on revenue at risk, and report both measures"

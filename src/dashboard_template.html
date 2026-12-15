@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Customer Churn: Executive Dashboard | EdVyro Capstone</title>
+<style>
+:root{--bg:#f4f8f8;--card:#fff;--ink:#1b2a2f;--mute:#5e6e73;--line:#d3dfe0;--deep:#12343b;--coral:#e4572e;--teal:#2a9d8f;--tint:#eef4f4;--focus:#f2a65a}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1a1d;--card:#152428;--ink:#e6eeee;--mute:#9db0b3;--line:#27393d;--deep:#0a1e22;--coral:#f0734f;--teal:#47c0b1;--tint:#1a2d31}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Calibri,"Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-family:Cambria,Georgia,serif;line-height:1.2;margin:0}
+a{color:var(--teal)}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+header{background:var(--deep);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 28px) 24px 30px}
+.wrap{max-width:1120px;margin:0 auto}
+header h1{font-size:clamp(26px,4.6vw,42px);max-width:22ch}
+header p{margin:10px 0 0;color:#cfe3e1;max-width:70ch}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+nav a{color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:5px 14px;text-decoration:none;font-size:14px}
+nav a:hover{background:rgba(255,255,255,.14)}
+main{padding:24px 24px calc(env(safe-area-inset-bottom,0px) + 40px)}
+section{margin-top:34px}section>h2{font-size:24px;margin-bottom:6px}.lead{color:var(--mute);margin:0 0 16px;max-width:75ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:-34px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;box-shadow:0 3px 12px rgba(0,0,0,.08)}
+.kpi b{display:block;font:700 30px Cambria,Georgia,serif}.kpi span{font-size:14px;color:var(--mute)}.kpi.hot b{color:var(--coral)}
+.answer{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:22px}
+.answer b{color:var(--coral)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{font-size:18px;margin-bottom:4px}.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--coral);color:#fff;font:700 14px Calibri,sans-serif;margin-right:8px}
+.card p{margin:8px 0 0}.tag{font-size:13px;color:var(--mute)}.sowhat{margin-top:10px;background:var(--tint);border-radius:8px;padding:8px 12px;font-size:15px}
+.bars{margin-top:10px}.row{display:grid;grid-template-columns:150px 1fr 54px;align-items:center;gap:8px;font-size:14px;margin:5px 0}
+.track{height:16px;background:var(--tint);border-radius:8px;overflow:hidden}.fill{height:100%;border-radius:8px}
+.row em{font-style:normal;font-weight:700;text-align:right}
+.explorer{display:grid;grid-template-columns:minmax(260px,1fr) minmax(260px,1fr);gap:20px;align-items:start}@media (max-width:760px){.explorer{grid-template-columns:1fr}}
+.ctl{margin-bottom:16px}.ctl label{display:flex;justify-content:space-between;font-weight:700;font-size:15px}.ctl input[type=range]{width:100%;accent-color:var(--coral)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.presets button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:4px 14px;cursor:pointer}
+.presets button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.result{background:var(--deep);color:#fff;border-radius:12px;padding:20px}.result b{display:block;font:700 40px Cambria,Georgia,serif;color:#ffd7c9}
+.result small{color:#cfe3e1;display:block;font-size:14px}.result hr{border:0;border-top:1px solid rgba(255,255,255,.2);margin:12px 0}
+ul.clean{margin:8px 0 0;padding-left:20px}ul.clean li{margin:5px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.can h3{color:var(--teal)}.cannot h3{color:var(--coral)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line)}th{background:var(--tint);position:sticky;top:0}
+td.r{text-align:right}.pill{display:inline-block;padding:1px 10px;border-radius:12px;font-size:12px;font-weight:700;color:#fff}.High{background:var(--coral)}.Low{background:var(--teal)}.Medium{background:#c98a1d}
+footer{color:var(--mute);font-size:14px;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:no-preference){.fill{transition:width .4s}}
+</style></head><body>
+<header><div class="wrap">
+<h1>Contact Month-to-Month customers first, before the third support ticket</h1>
+<p>Executive analytics capstone for a subscription business: what the churn data shows, how big the benefit could be, and how sure we can be. Based on 15 synthetic customers, so read it as a pilot signal and not a forecast.</p>
+<nav aria-label="Deliverables"><a href="Executive_Analytics_Capstone.pdf">Executive PDF</a><a href="presentation/Executive_Analytics_Capstone.pptx">Slides (PowerPoint)</a><a href="#insights">Five insights</a><a href="#impact">Impact explorer</a><a href="#limits">Limitations</a><a href="#actions">Actions</a></nav>
+</div></header>
+<main><div class="wrap">
+<div class="kpis" id="kpis"></div>
+<div class="answer"><b>Answer:</b> every one of the 7 Month-to-Month customers churned and none of the 8 customers on One or Two Year plans did. Call Month-to-Month customers first, and trigger a call when anyone reaches 3 support tickets.</div>
+
+<section id="insights"><h2>Five insights that change the decision</h2><p class="lead">Insights 1 to 3 describe the same seven customers from three angles, so treat them as three alarms for one group and not three separate causes.</p><div class="grid" id="insightGrid"></div></section>
+
+<section id="impact"><h2>Expected impact: try the assumptions</h2><p class="lead">Annual revenue protected = revenue at risk × share kept by outreach × (1 − discount given to kept customers). These are scenarios to test in a pilot, not predictions.</p>
+<div class="card explorer"><div>
+<div class="presets" role="group" aria-label="Scenario presets"><button data-p="low" aria-pressed="false">Cautious</button><button data-p="base" aria-pressed="true">Expected</button><button data-p="high" aria-pressed="false">Optimistic</button></div>
+<div class="ctl"><label for="risk">Revenue at risk <span id="riskV"></span></label><input id="risk" type="range" min="10" max="60" step="0.1"><div class="tag">Share of annual revenue lost to churn. 15% to 55% is the 90% resampling range; the sample shows 32%.</div></div>
+<div class="ctl"><label for="save">Share kept by outreach <span id="saveV"></span></label><input id="save" type="range" min="0" max="60" step="1"><div class="tag">Of the revenue that would have left.</div></div>
+<div class="ctl"><label for="disc">Discount given to kept customers <span id="discV"></span></label><input id="disc" type="range" min="0" max="40" step="1"><div class="tag">0% means the offer is a plan change with no price cut.</div></div>
+</div><div class="result" aria-live="polite"><small>Annual revenue protected</small><b id="outPct"></b><small id="outInr"></small><hr><small>Customers kept, out of the 7 that left</small><b id="outCust" style="font-size:30px"></b><small>Whole customers are 0, 1, 2 or 3 in practice: that is why the range is wide.</small></div></div></section>
+
+<section id="limits"><h2>Limitations</h2><div class="two"><div class="card can"><h3>The data can support</h3><ul class="clean"><li>Choosing who to call first in a pilot</li><li>Seeing that committed customers are the revenue base</li><li>Rough, assumption-based impact ranges</li></ul></div>
+<div class="card cannot"><h3>The data cannot show</h3><ul class="clean"><li>Cause: contract, tickets and tenure overlap</li><li>A forecast: 15 synthetic customers, groups of 3 to 8</li><li>That the risk score works on new customers: it was set on these rows</li><li>When customers left, or what an offer costs</li><li>Whether committed customers leave at their next renewal</li></ul></div></div></section>
+
+<section id="actions"><h2>Recommended actions</h2><div class="grid">
+<div class="card"><h3><span class="num">1</span>Call first</h3><p>Month-to-Month customers, and anyone who reaches 3 support tickets. Start with the highest scores below.</p></div>
+<div class="card"><h3><span class="num">2</span>Offer a plan, not a discount</h3><p>Offer a One Year plan before the next billing date and ask why they want to leave before any price cut.</p></div>
+<div class="card"><h3><span class="num">3</span>Protect the base</h3><p>No retention discounts for the 5 long-term customers: they bring 53.5% of revenue and none left.</p></div>
+<div class="card"><h3>Next measurement</h3><p>Pilot an annual-plan offer on new Month-to-Month customers with a similar group left alone. Track 90-day churn and the share moving to an annual plan. Collect 500+ customers with churn dates, fit on 70% and test on 30%.</p></div></div></section>
+
+<section id="who"><h2>Who to contact first (all 15 customers)</h2><p class="lead">Risk score = contract (max 40) + tenure (max 30) + support tickets (max 30). High is 60 or more. In this sample all churned customers score High, but the score was set on these same rows, so it is not validated.</p><div class="tw"><table id="tbl"><thead><tr><th>Priority</th><th>Customer</th><th>Segment</th><th>Contract</th><th class="r">Months</th><th class="r">Tickets</th><th class="r">Monthly ₹</th><th class="r">Score</th><th>Band</th><th>Outcome</th></tr></thead><tbody></tbody></table></div></section>
+
+<footer>EdVyro Data Analytics · Executive capstone · Mallela Obul Reddy. Source: customer_churn_sample.csv (synthetic, currency assumed INR). Every number is produced by <code>src/analysis.py</code>; see the README for how to reproduce.</footer>
+</div></main>
+<script>
+const DATA = /*DATA*/null;
+const H = DATA.headline, I = DATA.insights, S = DATA.scenarios, ROWS = DATA.customers;
+const pct = (v, d = 1) => (v * 100).toFixed(d) + "%", inr = (v, d = 0) => "₹" + Number(v).toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d });
+const el = (id) => document.getElementById(id);
+el("kpis").innerHTML = [["Customers who churned", pct(H.churn_rate) , `${H.churned} of ${H.customers}`, 1], ["Monthly revenue lost", inr(H.mrr_lost, 2), `${pct(H.revenue_lost_share)} of ${inr(H.mrr, 2)}`, 1], ["Annualised at that run-rate", inr(H.arr_lost), "arithmetic, not a forecast", 0], ["Plausible churn range", `${pct(H.churn_ci[0], 0)} to ${pct(H.churn_ci[1], 0)}`, "95% interval, 15 customers", 0]]
+  .map(k => `<div class="kpi ${k[3] ? "hot" : ""}"><b>${k[1]}</b><span>${k[0]}<br>${k[2]}</span></div>`).join("");
+const bars = (rows) => `<div class="bars">` + rows.map(r => `<div class="row"><span>${r[0]}</span><div class="track" role="img" aria-label="${r[0]}: ${r[1].toFixed(0)}%"><div class="fill" style="width:${r[1]}%;background:var(--${r[2]})"></div></div><em>${r[1].toFixed(0)}%</em></div>`).join("") + `</div>`;
+const bt = I.contract.by_type, tk = I.tickets, tn = I.tenure, rb = I.revenue_base, cr = I.customers_vs_revenue;
+const cards = [
+ ["All churn sits in Month-to-Month plans", bars([["Month-to-Month (7)", bt["Month-to-Month"].rate * 100, "coral"], ["One Year (4)", 0, "teal"], ["Two Year (4)", 0, "teal"]]), `Plausible range for Month-to-Month: ${pct(I.contract.month_to_month.ci_low, 0)} to 100%; committed plans 0% to ${pct(I.contract.committed.ci_high, 0)}.`, "Contact Month-to-Month customers first; offer a longer plan."],
+ ["Support tickets warn before cancellation", bars([["0 to 2 tickets (8)", 0, "teal"], ["3 or more (7)", 100, "coral"]]), `Churned customers raised ${tk.avg_churned} tickets on average against ${tk.avg_retained.toFixed(1)}; no retained customer raised more than ${tk.max_retained}.`, "Trigger a call when a customer reaches 3 tickets."],
+ ["Customers leave in the first 14 months", bars([["15+ months (8)", 0, "teal"], ["Up to 14 months (7)", 100, "coral"]]), `Churned customers averaged ${tn.avg_churned} months; the longest stayed ${tn.max_churned}. The shortest retained customer had ${tn.min_retained}.`, "Focus onboarding and the first renewal on months 1 to 14."],
+ ["Five long-term customers carry over half the revenue", bars([["Long-term (5)", rb.long_term_share * 100, "teal"], ["Everyone else (10)", (1 - rb.long_term_share) * 100, "coral"]]), `${inr(rb.long_term_mrr, 2)} a month, none churned. One Enterprise plan equals ${rb.basic_per_enterprise.toFixed(0)} Basic plans (${pct(rb.one_enterprise_share_of_mrr)} of revenue).`, "Protect this group; keep retention discounts away from it."],
+ ["Customer churn overstates revenue churn", bars([["Customers lost", cr.customer_churn * 100, "coral"], ["Revenue lost", cr.revenue_churn * 100, "teal"]]), `Lost customers paid ${inr(cr.avg_price_churned, 2)} a month against ${inr(cr.avg_price_retained, 2)} for retained ones.`, "Size the retention budget on revenue at risk; report both measures."]];
+el("insightGrid").innerHTML = cards.map((c, i) => `<article class="card"><h3><span class="num">${i + 1}</span>${c[0]}</h3>${c[1]}<p class="tag">${c[2]}</p><div class="sowhat"><b>Decision:</b> ${c[3]}</div></article>`).join("");
+// impact explorer
+const A = DATA.assumptions, ARR = H.arr, R = { low: A.revenue_lost_share.low, base: A.revenue_lost_share.base, high: A.revenue_lost_share.high };
+const ST = { r: 0, s: 0, d: 0 };
+function calc() { const p = ST.r * ST.s * (1 - ST.d);
+  el("riskV").textContent = (ST.r * 100).toFixed(1) + "%"; el("saveV").textContent = (ST.s * 100).toFixed(0) + "%"; el("discV").textContent = (ST.d * 100).toFixed(0) + "%";
+  el("outPct").textContent = (p * 100).toFixed(1) + "% of annual revenue"; el("outInr").textContent = `About ${inr(ARR * p)} a year on this ${inr(ARR)} sample`; el("outCust").textContent = (H.churned * ST.s).toFixed(1); }
+function preset(k) { ST.r = R[k]; ST.s = A.save_rate[k]; ST.d = A.discount[k];
+  el("risk").value = ST.r * 100; el("save").value = ST.s * 100; el("disc").value = ST.d * 100;
+  document.querySelectorAll(".presets button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === k)); calc(); }
+document.querySelectorAll(".presets button").forEach(b => b.onclick = () => preset(b.dataset.p));
+[["risk", "r"], ["save", "s"], ["disc", "d"]].forEach(([id, k]) => el(id).oninput = () => { ST[k] = +el(id).value / 100; document.querySelectorAll(".presets button").forEach(b => b.setAttribute("aria-pressed", "false")); calc(); });
+preset("base");
+// customer table
+const tb = document.querySelector("#tbl tbody");
+tb.innerHTML = ROWS.sort((a, b) => a.contact_priority - b.contact_priority).map(r => `<tr><td>${r.contact_priority}</td><td>${r.customer_id}</td><td>${r.segment}</td><td>${r.contract_type}</td><td class="r">${r.tenure_months}</td><td class="r">${r.support_tickets}</td><td class="r">${Number(r.monthly_charges).toFixed(2)}</td><td class="r">${r.risk_score}</td><td><span class="pill ${r.risk_band}">${r.risk_band}</span></td><td>${r.churn === "Yes" ? "Churned" : "Retained"}</td></tr>`).join("");
+</script></body></html>
